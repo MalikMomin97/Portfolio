@@ -1,19 +1,101 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Malik Momin Amin — Software Engineer · .NET Specialist</title>
     <meta
       name="description"
-      content="Web site created using create-tsrouter-app"
+      content="Malik Momin Amin is a software engineer in Srinagar, J&K, specialising in .NET — ASP.NET Core APIs and backends for healthcare and passenger-transport platforms — and building web, mobile and tooling products with AI-assisted engineering."
     />
-    <link rel="apple-touch-icon" href="/logo192.png" />
+    <meta name="author" content="Malik Momin Amin" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#08111e" />
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Malik Momin Amin" />
+    <meta property="og:title" content="Malik Momin Amin — Software Engineer · .NET Specialist" />
+    <meta
+      property="og:description"
+      content=".NET specialist building APIs and backends for healthcare and transport platforms — and any app with AI-assisted engineering."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Malik Momin — Software Engineer · .NET Specialist" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:title" content="Malik Momin Amin — Software Engineer · .NET Specialist" />
+    <meta
+      name="twitter:description"
+      content=".NET specialist building APIs and backends for healthcare and transport platforms — and any app with AI-assisted engineering."
+    />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>Malik Momin</title>
+
+    <!-- set theme before first paint to avoid a flash -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches ||
+              !window.matchMedia('(prefers-color-scheme: light)').matches
+          document.documentElement.classList.toggle('dark', dark)
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', dark ? '#08111e' : '#f5f4ef')
+        } catch (e) {}
+      })()
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Malik Momin Amin",
+        "jobTitle": "Software Engineer",
+        "email": "mailto:malikmomin215@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Srinagar",
+          "addressRegion": "Jammu & Kashmir",
+          "postalCode": "190001",
+          "addressCountry": "IN"
+        },
+        "worksFor": { "@type": "Organization", "name": "Imobisoft" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Govt College of Engineering & Technology Safapora Ganderbal"
+        },
+        "knowsAbout": [
+          "C#",
+          "ASP.NET Core",
+          "ASP.NET MVC",
+          "Web API",
+          "SQL Server",
+          "Entity Framework",
+          "Microsoft Azure",
+          "GitHub Actions",
+          "AI-assisted software development"
+        ],
+        "knowsLanguage": ["English", "Kashmiri", "Urdu"]
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif">
+        <h1>Malik Momin Amin — Software Engineer · .NET Specialist</h1>
+        <p>Please enable JavaScript to view the full portfolio, or email malikmomin215@gmail.com.</p>
+      </div>
+    </noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,99 +1,70 @@
-import { Menu } from 'lucide-react'
-import React, { useEffect } from 'react'
-import About from './components/about'
-import Contact from './components/contact'
-import Education from './components/education'
-import Experience from './components/experience'
-import Header, { navigationItems } from './components/Header'
-import Hero from './components/hero'
-import Skills from './components/skills'
-import { usePortfolioStore } from './stores/portfolio-store'
+import { MotionConfig } from 'motion/react'
+import { Suspense, lazy, useEffect, useState } from 'react'
+import Footer from './components/layout/Footer'
+import Nav from './components/layout/Nav'
+import { Cursor, Loader, ScrollProgress, shouldShowLoader } from './components/layout/Chrome'
+import About from './components/sections/about'
+import Education from './components/sections/education'
+import Experience from './components/sections/experience'
+import Hero from './components/sections/hero'
+import Marquee from './components/sections/marquee'
+import Services from './components/sections/services'
+import Skills from './components/sections/skills'
+import Work from './components/sections/work'
+import { IntroContext } from './hooks/use-intro'
 
-const App: React.FC = () => {
-  const {
-    activeSection,
-    setActiveSection,
-    isSidebarOpen,
-    toggleSidebar,
-    closeSidebar,
-  } = usePortfolioStore()
+// The contact form pulls in zod + react-hook-form; load it off the critical path.
+const loadContact = () => import('./components/sections/contact')
+const Contact = lazy(loadContact)
 
-  // Scroll to section
-  const scrollToSection = (sectionId: string) => {
-    setActiveSection(sectionId)
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-    closeSidebar()
-  }
+/** Same id + footprint as the real section so anchors work before it loads. */
+function ContactPlaceholder() {
+  return <section id="contact" aria-label="Contact" className="min-h-[100svh]" />
+}
 
-  // Handle scroll to update active section
+export default function App() {
+  const [showLoader] = useState(shouldShowLoader)
+  const [introDone, setIntroDone] = useState(!showLoader)
+
+  // prefetch the contact chunk once the browser is idle
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = navigationItems.map((item) => item.id)
-      const scrollPosition = window.scrollY + 100
-
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId)
-        if (element) {
-          const { offsetTop, offsetHeight } = element
-          if (
-            scrollPosition >= offsetTop &&
-            scrollPosition < offsetTop + offsetHeight
-          ) {
-            setActiveSection(sectionId)
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    // Safari has no requestIdleCallback — fall back to a short timeout
+    if ('requestIdleCallback' in window) window.requestIdleCallback(() => void loadContact())
+    else setTimeout(() => void loadContact(), 1500)
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
-      {/* Sidebar */}
-      <Header
-        isSidebarOpen={isSidebarOpen}
-        closeSidebar={closeSidebar}
-        scrollToSection={scrollToSection}
-        activeSection={activeSection}
-      />
-      {/* Main Content */}
-      <div className="lg:ml-64">
-        {/* Mobile Header */}
-        <div className="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-200 px-4 py-3">
-          <div className="flex items-center justify-between">
-            <div className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Malik Momin Amin
-            </div>
-            <button
-              onClick={toggleSidebar}
-              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-            >
-              <Menu className="h-6 w-6" />
-            </button>
-          </div>
-        </div>
+    <MotionConfig reducedMotion="user">
+      <IntroContext.Provider value={introDone}>
+        <a
+          href="#main"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-ink px-4 py-2 text-sm text-canvas transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
 
-        {/* Hero Section */}
-        <Hero scrollToSection={scrollToSection} />
-        {/* About Section */}
-        <About />
-        {/* Experience Section */}
-        <Experience />
-        {/* Skills Section */}
-        <Skills />
-        {/* Education Section */}
-        <Education />
-        {/* Contact Section */}
-        <Contact />
-      </div>
-    </div>
+        {showLoader && !introDone && <Loader onDone={() => setIntroDone(true)} />}
+
+        <ScrollProgress />
+        <Cursor />
+        <Nav />
+
+        <main id="main">
+          <Hero />
+          <Marquee />
+          <About />
+          <Services />
+          <Work />
+          <Experience />
+          <Skills />
+          <Education />
+          <Suspense fallback={<ContactPlaceholder />}>
+            <Contact />
+          </Suspense>
+        </main>
+
+        <Footer />
+      </IntroContext.Provider>
+    </MotionConfig>
   )
 }
-
-export default App
